@@ -4,6 +4,8 @@
 
 Fix up Codex of Chromie background in LFD
 
+Added Profession Toast toggles for individual entries, as well as icons to weapon skill abilities (thanks to Melithian for much of the translation + icons)
+
 # 0.3.6e
 
 Fix error issues with Transmog History
