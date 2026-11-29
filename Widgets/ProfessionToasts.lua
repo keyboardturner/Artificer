@@ -251,6 +251,33 @@ local ProfessionData = {
 		--atlasIcon = nil, -- does not have an equivalent atlas
 		iconFileID = 136058, -- interface/icons/spell_nature_moonkey
 	},
+	[2152] = { -- Warglaives
+		name = L["WARGLAIVES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135561, -- interface/icons/inv_weapon_glave_01
+	},
+	[3014] = { -- Feral Combat
+		name = L["FERAL_COMBAT"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 132276, -- interface/icons/ability_racial_bearform
+	},
+};
+
+local AchievementIDs = { -- [achievementID] = criteriaID
+	[62357] = 112615, -- Classic
+	[62358] = 112674, -- TBC
+	[62359] = 251762, -- Wrath
+	[62360] = 112675, -- Cata
+	[62361] = 251763, -- MoP
+	[62362] = 112682, -- WoD
+	[62363] = 112683, -- Legion
+	[62364] = 112678, -- BFA
+	[62365] = 112673, -- SLs
+	[62366] = 112680, -- DF
+	[62369] = 112679, -- TWW
+	[62370] = 112681, -- Midnight
 };
 
 -- review the margins later
@@ -385,6 +412,160 @@ local function IsSingleLine()
 		return db.singleLine;
 	end
 	return Defaults.ProfessionToasts.singleLine;
+end
+
+local function ProfKey(profID)
+	return "prof:" .. profID;
+end
+local function AchKey(achID)
+	return "ach:" .. achID;
+end
+local function SkillKey(name)
+	return "skill:" .. name;
+end
+
+local function IsToastTypeEnabled(key)
+	local db = GetDB();
+	return not (db and type(db.disabledToasts) == "table" and db.disabledToasts[key]);
+end
+
+local function SetToastTypeEnabled(key, enabled)
+	local db = GetDB();
+	if not db then return; end
+	if type(db.disabledToasts) ~= "table" then
+		db.disabledToasts = {};
+	end
+	db.disabledToasts[key] = (not enabled) or nil;
+end
+
+local function RecordSeenSkill(name)
+	local db = GetDB();
+	if not db or not name then return; end
+	if type(db.seenSkills) ~= "table" then
+		db.seenSkills = {};
+	end
+	db.seenSkills[name] = true;
+end
+
+local function SortedProfessionIDs(weaponSkills)
+	local ids = {};
+	for id, data in pairs(ProfessionData) do
+		if (data.iconFileID ~= nil) == weaponSkills then
+			tinsert(ids, id);
+		end
+	end
+	table.sort(ids, function(a, b)
+		return tostring(ProfessionData[a].name or a) < tostring(ProfessionData[b].name or b);
+	end);
+	return ids;
+end
+
+local function GetToastGroups()
+	local groups = {};
+
+	local profs = { title = L["Header_Professions"], entries = {} };
+	for _, id in ipairs(SortedProfessionIDs(false)) do
+		tinsert(profs.entries, { key = ProfKey(id), text = ProfessionData[id].name or tostring(id) });
+	end
+	tinsert(groups, profs);
+
+	if Artificer.IsForever then
+		local weapons = { title = L["WeaponSkill"], entries = {} };
+		for _, id in ipairs(SortedProfessionIDs(true)) do
+			tinsert(weapons.entries, { key = ProfKey(id), text = ProfessionData[id].name or tostring(id) });
+		end
+		tinsert(groups, weapons);
+	end
+
+	if not Artificer.IsForever then
+
+		local achIDs = {};
+		for achID in pairs(AchievementIDs) do
+			tinsert(achIDs, achID);
+		end
+		table.sort(achIDs);
+		local achs = { title = L["Achievements"], entries = {} };
+		for _, achID in ipairs(achIDs) do
+			local _, name = GetAchievementInfo(achID);
+			tinsert(achs.entries, { key = AchKey(achID), text = (name and name ~= "") and name or (string.format(CONTENT_TRACKING_ACHIEVEMENT_FORMAT,achID)) });
+		end
+		tinsert(groups, achs);
+	end
+
+	local others = { title = L["Other"], entries = {}, emptyText = L["Empty"] };
+	local db = GetDB();
+	if db and type(db.seenSkills) == "table" then
+		local names = {};
+		for name in pairs(db.seenSkills) do tinsert(names, name); end
+		table.sort(names);
+		for _, name in ipairs(names) do
+			tinsert(others.entries, { key = SkillKey(name), text = name });
+		end
+	end
+	tinsert(groups, others);
+
+	return groups;
+end
+
+local function SetAllToastTypes(enabled)
+	for _, group in ipairs(GetToastGroups()) do
+		for _, entry in ipairs(group.entries) do
+			SetToastTypeEnabled(entry.key, enabled);
+		end
+	end
+end
+
+local function CountToastTypes()
+	local enabled, total = 0, 0;
+	for _, group in ipairs(GetToastGroups()) do
+		for _, entry in ipairs(group.entries) do
+			total = total + 1;
+			if IsToastTypeEnabled(entry.key) then enabled = enabled + 1; end
+		end
+	end
+	return enabled, total;
+end
+
+local function SetGroupToastTypes(group, enabled)
+	if not group or not group.entries then return; end
+	for _, entry in ipairs(group.entries) do
+		SetToastTypeEnabled(entry.key, enabled);
+	end
+end
+
+local function GenerateToastTypeMenu(_, rootDescription)
+	rootDescription:SetScrollMode(300);
+
+	for _, group in ipairs(GetToastGroups()) do
+		rootDescription:CreateDivider();
+		rootDescription:CreateTitle(group.title);
+
+		if #group.entries == 0 then
+			local empty = rootDescription:CreateButton(group.emptyText or "-", function() end);
+			empty:SetEnabled(false);
+		else
+			rootDescription:CreateButton(L["EnableAll"], function()
+				SetGroupToastTypes(group, true);
+				return MenuResponse.Refresh;
+			end);
+			rootDescription:CreateButton(L["DisableAll"], function()
+				SetGroupToastTypes(group, false);
+				return MenuResponse.Refresh;
+			end);
+
+			for _, entry in ipairs(group.entries) do
+				local key = entry.key;
+				rootDescription:CreateCheckbox(entry.text,
+					function()
+						return IsToastTypeEnabled(key);
+					end,
+					function()
+						SetToastTypeEnabled(key, not IsToastTypeEnabled(key));
+					end
+				);
+			end
+		end
+	end
 end
 
 local ToastFrame;
@@ -672,6 +853,12 @@ local function OnProfessionSkillUp(_, eventMessage)
 	end
 
 	local profID = FindProfessionID(skill)
+	if profID then
+		if not IsToastTypeEnabled(ProfKey(profID)) then return; end
+	else
+		RecordSeenSkill(skill);
+		if not IsToastTypeEnabled(SkillKey(skill)) then return; end
+	end
 
 	if not ToastFrame then ToastFrame = CreateToastFrame() end
 
@@ -693,7 +880,7 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 	if not self.ProfToastAdvancedFrame then
 		local f = CreateFrame("Frame", "ArtificerProfToastAdvancedFrame", Artificer.SettingsFrame, "DialogBorderTranslucentTemplate")
 		f:ClearAllPoints()
-		f:SetSize(375, 590)
+		f:SetSize(375, 650)
 		f:SetPoint("LEFT", Artificer.SettingsFrame, "RIGHT", 45, 0)
 		f:EnableMouse(true)
 		f:Hide()
@@ -813,8 +1000,8 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 			swatch:SetScript("OnEnter", function(self)
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
 				GameTooltip:SetText(labelText);
-				GameTooltip:AddLine(L["LC_OpenColorPicker"] or "Left-click to open color picker", 1, 1, 1);
-				GameTooltip:AddLine(L["RC_OpenDropdown"] or "Right-click for options", 1, 1, 1);
+				GameTooltip:AddLine(L["LC_OpenColorPicker"], 1, 1, 1);
+				GameTooltip:AddLine(L["RC_OpenDropdown"], 1, 1, 1);
 				GameTooltip:Show();
 			end)
 			swatch:SetScript("OnLeave", GameTooltip_Hide)
@@ -823,11 +1010,11 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 				if button == "RightButton" then
 					MenuUtil.CreateContextMenu(swatch, function(_, rootDescription)
 						rootDescription:CreateTitle(labelText)
-						rootDescription:CreateButton(L["CopyColor"] or "Copy Color", function()
+						rootDescription:CreateButton(L["CopyColor"], function()
 							Artificer.ColorClipboard = CopyTable(GetColor());
 						end)
 						local pasteBtn = rootDescription:CreateButton(
-								L["PasteColor"] or "Paste Color",
+								L["PasteColor"],
 								function()
 									if Artificer.ColorClipboard then
 										ApplyColor(CopyTable(Artificer.ColorClipboard));
@@ -961,7 +1148,7 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 
 		--MakeSeparator(yOff); yOff = yOff - 16
 
-		MakeLabel(L["BackgroundStyle"] or "Background Style", yOff)
+		MakeLabel(L["BackgroundStyle"], yOff)
 		yOff = yOff - 25
 
 		local bgStyleDropdown = CreateFrame("DropdownButton", nil, f, "WowStyle1DropdownTemplate")
@@ -1061,6 +1248,24 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 		f.SoundCheck = soundCheck
 		yOff = yOff - 42
 
+		MakeLabel(CATEGORIES, yOff);
+		yOff = yOff - 25;
+
+		local toastTypeDropdown = CreateFrame("DropdownButton", nil, f, "WowStyle1DropdownTemplate");
+		toastTypeDropdown:SetPoint("TOPLEFT", f, "TOPLEFT", CX, yOff);
+		toastTypeDropdown:SetWidth(200);
+		toastTypeDropdown:SetDefaultText(L["None"]);
+		toastTypeDropdown:SetSelectionText(function()
+			local enabled, total = CountToastTypes();
+			if enabled == total then
+				return L["All"];
+			end
+			return string.format("%d / %d", enabled, total);
+		end)
+		toastTypeDropdown:SetupMenu(GenerateToastTypeMenu);
+		f.ToastTypeDropdown = toastTypeDropdown;
+		yOff = yOff - 46;
+
 		--MakeSeparator(yOff); yOff = yOff - 14
 
 		local resetBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
@@ -1093,6 +1298,7 @@ function Artificer:OpenProfessionToastAdvancedSettings()
 
 		adv.SingleLineCheck:SetChecked(IsSingleLine());
 		adv.SoundCheck:SetChecked(db.playSound ~= false);
+		adv.ToastTypeDropdown:GenerateMenu();
 	end
 
 
@@ -1120,22 +1326,6 @@ initFrame:SetScript("OnEvent", function(self, event)
 		end
 	end)
 end)
-
-
-local AchievementIDs = { -- [achievementID] = criteriaID
-	[62357] = 112615, -- Classic
-	[62358] = 112674, -- TBC
-	[62359] = 251762, -- Wrath
-	[62360] = 112675, -- Cata
-	[62361] = 251763, -- MoP
-	[62362] = 112682, -- WoD
-	[62363] = 112683, -- Legion
-	[62364] = 112678, -- BFA
-	[62365] = 112673, -- SLs
-	[62366] = 112680, -- DF
-	[62369] = 112679, -- TWW
-	[62370] = 112681, -- Midnight
-};
 
 local achievementCache = {};
 
@@ -1167,26 +1357,28 @@ local function OnAchievementCriteriaUpdate()
 			if quantity > prev then
 				achievementCache[achID] = quantity;
 
-				local _, achievementName = GetAchievementInfo(achID);
-				local label = (achievementName and achievementName ~= "") and achievementName or (criteriaString and criteriaString ~= "" and criteriaString);
+				if IsToastTypeEnabled(AchKey(achID)) then
+					local _, achievementName = GetAchievementInfo(achID);
+					local label = (achievementName and achievementName ~= "") and achievementName or (criteriaString and criteriaString ~= "" and criteriaString);
 
-				-- reqQuantity would be used but the equivalent for professions max skill level is annoyingly still not able to be queried
-				local progressText = quantity; -- string.format("%d / %d", quantity, reqQuantity);
-				
+					-- reqQuantity would be used but the equivalent for professions max skill level is annoyingly still not able to be queried
+					local progressText = quantity; -- string.format("%d / %d", quantity, reqQuantity);
+					
 
-				if not ToastFrame then
-					ToastFrame = CreateToastFrame();
+					if not ToastFrame then
+						ToastFrame = CreateToastFrame();
+					end
+
+					SetAchievementBackground(achID);
+					SetToastContent(label, progressText);
+
+					local db = GetDB();
+					if db and db.playSound ~= false then
+						PlayProfessionSound(nil);
+					end
+
+					ShowToast();
 				end
-
-				SetAchievementBackground(achID);
-				SetToastContent(label, progressText);
-
-				local db = GetDB();
-				if db and db.playSound ~= false then
-					PlayProfessionSound(nil);
-				end
-
-				ShowToast();
 			end
 		end
 	end

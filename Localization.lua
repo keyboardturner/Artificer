@@ -317,6 +317,8 @@ if LOCALE == "enUS" then
 	L["SingleLine"] = "Single Line Profession Level"
 	L["PlaySound"] = COOLDOWN_VIEWER_SETTINGS_ALERT_MENU_BUTTON_TOOLTIP_PREVIEW
 	L["Desaturate"] = "Desaturate"
+	L["EnableAll"] = ENABLE_ALL_ADDONS
+	L["DisableAll"] = DISABLE_ALL_ADDONS
 
 	L["BorderStyle_housingcontainer"] = "Housing Container"
 	L["BorderStyle_shopheader"] = "Shop Header"
@@ -396,6 +398,8 @@ if LOCALE == "enUS" then
 	L["TWO_HANDED_SWORDS"] = "Two-Handed Swords"
 	L["UNARMED"] = "Unarmed"
 	L["WANDS"] = "Wands"
+	L["WARGLAIVES"] = "Warglaives"
+	L["FERAL_COMBAT"] = "Feral Combat"
 
 	L["SpecializationArt"] = "Specialization Art"
 	L["MobileIcons"] = "Mobile Icon"
@@ -462,6 +466,10 @@ if LOCALE == "enUS" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 
 
@@ -849,6 +857,8 @@ if LOCALE == "esMX" then
 	L["TWO_HANDED_SWORDS"] = "Espadas de dos manos"
 	L["UNARMED"] = "Sin armas"
 	L["WANDS"] = "Varitas"
+	L["WARGLAIVES"] = "Gujas de guerra"
+	L["FERAL_COMBAT"] = "Combate feral"
 
 	L["SpecializationArt"] = "Arte de especialización"
 	L["MobileIcons"] = "Icono móvil"
@@ -914,6 +924,10 @@ if LOCALE == "esMX" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 
 return end
@@ -1300,6 +1314,8 @@ if LOCALE == "esES" then
 	L["TWO_HANDED_SWORDS"] = "Espadas de dos manos"
 	L["UNARMED"] = "Sin armas"
 	L["WANDS"] = "Varitas"
+	L["WARGLAIVES"] = "Gujas de guerra"
+	L["FERAL_COMBAT"] = "Combate feral"
 
 	L["SpecializationArt"] = "Arte de especialización"
 	L["MobileIcons"] = "Icono móvil"
@@ -1365,6 +1381,10 @@ if LOCALE == "esES" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -1749,6 +1769,8 @@ if LOCALE == "deDE" then
 	L["TWO_HANDED_SWORDS"] = "Zweihandschwerter"
 	L["UNARMED"] = "Unbewaffnet"
 	L["WANDS"] = "Zauberstäbe"
+	L["WARGLAIVES"] = "Kriegsgleven"
+	L["FERAL_COMBAT"] = "Wilder Kampf"
 
 	L["SpecializationArt"] = "Spezialisierungsgrafik"
 	L["MobileIcons"] = "Mobiles Symbol"
@@ -1814,6 +1836,10 @@ if LOCALE == "deDE" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -2199,6 +2225,8 @@ if LOCALE == "frFR" then
 	L["TWO_HANDED_SWORDS"] = "Épées à deux mains"
 	L["UNARMED"] = "Mains nues"
 	L["WANDS"] = "Baguettes"
+	L["WARGLAIVES"] = "Glaives de guerre"
+	L["FERAL_COMBAT"] = "Combat farouche"
 
 	L["SpecializationArt"] = "Illustration de spécialisation"
 	L["MobileIcons"] = "Icône mobile"
@@ -2264,6 +2292,10 @@ if LOCALE == "frFR" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -2649,6 +2681,8 @@ if LOCALE == "itIT" then
 	L["TWO_HANDED_SWORDS"] = "Two-Handed Swords"
 	L["UNARMED"] = "Unarmed"
 	L["WANDS"] = "Wands"
+	L["WARGLAIVES"] = "Lame da Guerra"
+	L["FERAL_COMBAT"] = "Feral Combat"
 
 	L["SpecializationArt"] = "Grafica della specializzazione"
 	L["MobileIcons"] = "Icona mobile"
@@ -2714,6 +2748,10 @@ if LOCALE == "itIT" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -3099,6 +3137,8 @@ if LOCALE == "ptBR" then
 	L["TWO_HANDED_SWORDS"] = "Espadas de Duas Mãos"
 	L["UNARMED"] = "Combate desarmado"
 	L["WANDS"] = "Varinhas"
+	L["WARGLAIVES"] = "Glaives de Guerra"
+	L["FERAL_COMBAT"] = "Combate Feral"
 
 	L["SpecializationArt"] = "Arte da especialização"
 	L["MobileIcons"] = "Ícone móvel"
@@ -3164,6 +3204,10 @@ if LOCALE == "ptBR" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 -- Note that the EU Portuguese WoW client also
 -- uses the Brazilian Portuguese locale code.
@@ -3551,6 +3595,8 @@ if LOCALE == "ruRU" then
 	L["TWO_HANDED_SWORDS"] = "Двуручные мечи"
 	L["UNARMED"] = "Рукопашный бой"
 	L["WANDS"] = "Жезлы"
+	L["WARGLAIVES"] = "Боевые клинки"
+	L["FERAL_COMBAT"] = "Сила зверя"
 
 	L["SpecializationArt"] = "Иллюстрация специализации"
 	L["MobileIcons"] = "Мобильная иконка"
@@ -3616,6 +3662,10 @@ if LOCALE == "ruRU" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -4001,6 +4051,8 @@ if LOCALE == "koKR" then
 	L["TWO_HANDED_SWORDS"] = "양손 도검류"
 	L["UNARMED"] = "맨손 전투"
 	L["WANDS"] = "마법봉류"
+	L["WARGLAIVES"] = "전투검"
+	L["FERAL_COMBAT"] = "야성"
 
 	L["SpecializationArt"] = "전문화 아트"
 	L["MobileIcons"] = "모바일 아이콘"
@@ -4066,6 +4118,10 @@ if LOCALE == "koKR" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -4451,6 +4507,8 @@ if LOCALE == "zhCN" then
 	L["TWO_HANDED_SWORDS"] = "双手剑"
 	L["UNARMED"] = "徒手战斗"
 	L["WANDS"] = "魔杖"
+	L["WARGLAIVES"] = "战刃"
+	L["FERAL_COMBAT"] = "野性战斗"
 
 	L["SpecializationArt"] = "专精艺术"
 	L["MobileIcons"] = "移动图标"
@@ -4516,6 +4574,10 @@ if LOCALE == "zhCN" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end
 
@@ -4901,6 +4963,8 @@ if LOCALE == "zhTW" then
 	L["TWO_HANDED_SWORDS"] = "雙手劍"
 	L["UNARMED"] = "徒手戰鬥"
 	L["WANDS"] = "魔杖"
+	L["WARGLAIVES"] = "戰刃"
+	L["FERAL_COMBAT"] = "野性戰鬥"
 
 	L["SpecializationArt"] = "專精美術"
 	L["MobileIcons"] = "行動圖示"
@@ -4966,5 +5030,9 @@ if LOCALE == "zhTW" then
 	L["Header_Nameplates"] = NAMEPLATES_LABEL
 	L["Header_Screenshot"] = BINDING_NAME_SCREENSHOT
 	L["Header_Housing"] = HOUSING_SETTINGS_LABEL
+	L["WeaponSkill"] = COMBAT_RATING_NAME1
+	L["Achievements"] = ACHIEVEMENTS
+	L["Other"] = OTHER
+	L["Empty"] = EMPTY
 
 return end

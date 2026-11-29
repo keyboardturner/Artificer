@@ -165,6 +165,8 @@ local Defaults = {
 		singleLine = false,
 		borderStyle = "questtracker",
 		playSound = true,
+		disabledToasts = {},
+		seenSkills = {},
 	},
 	
 	ProfessionsBook = {
@@ -433,7 +435,7 @@ f:SetScript("OnEvent", function(self, event, ...)
 				if not Artificer_DB.ProfessionToasts then Artificer_DB.ProfessionToasts = {}; end
 				for ptKey, ptValue in pairs(v) do
 					if Artificer_DB.ProfessionToasts[ptKey] == nil then
-						Artificer_DB.ProfessionToasts[ptKey] = ptValue;
+						Artificer_DB.ProfessionToasts[ptKey] = (type(ptValue) == "table") and CopyTable(ptValue) or ptValue;
 					end
 				end
 			elseif Artificer_DB[k] == nil then
