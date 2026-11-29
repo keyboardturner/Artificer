@@ -129,6 +129,128 @@ local ProfessionData = {
 		},
 		sounds = { 23314 },
 	},
+
+	-- weapon skills (Forever/Classic)
+	[40] = { -- Poisons
+		name = L["POISONS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 136242 -- interface/icons/trade_brewpoison
+	},
+	[43] = { -- One Handed Swords
+		name = L["SWORDS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135274, -- interface/icons/inv_sword_04
+	},
+	[44] = { -- One Handed Axes
+		name = L["AXES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 132397, -- interface/icons/inv_axe_06
+	},
+	[45] = { -- Bows
+		name = L["BOWS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135495, -- interface/icons/inv_weapon_bow_07
+	},
+	[46] = { -- Guns
+		name = L["GUNS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135610, -- interface/icons/inv_weapon_rifle_01
+	},
+	[54] = { -- One Handed Maces
+		name = L["MACES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 133042, -- interface/icons/inv_hammer_05
+	},
+	[95] = { -- Defense
+		name = L["DEFENSE"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 134952, -- interface/icons/inv_shield_06
+	},
+	[55] = { -- Two Handed Swords
+		name = L["TWO_HANDED_SWORDS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135275, -- interface/icons/inv_sword_05
+	},
+	[118] = { -- Dual Wield
+		name = L["DUAL_WIELD"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 132147, -- interface/icons/ability_dualwield
+	},
+	[136] = { -- Staves
+		name = L["STAVES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135147, -- interface/icons/inv_staff_10
+	},
+	[160] = { -- Two Handed Maces
+		name = L["TWO_HANDED_MACES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 133053, -- interface/icons/inv_hammer_16
+	},
+	[162] = { -- Unarmed
+		name = L["UNARMED"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 132298, -- interface/icons/ability_rogue_kidneyshot
+	},
+	[172] = { -- Two Handed Axes
+		name = L["TWO_HANDED_AXES"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 132395, -- interface/icons/inv_axe_04
+	},
+	[173] = { -- Daggers
+		name = L["DAGGERS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135641, -- interface/icons/inv_weapon_shortblade_05
+	},
+	[176] = { -- Thrown
+		name = L["THROWN"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135426, -- interface/icons/inv_throwingknife_02
+	},
+	[226] = { -- Crossbows
+		name = L["CROSSBOWS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135533, -- interface/icons/inv_weapon_crossbow_04
+	},
+	[228] = { -- Wands
+		name = L["WANDS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135469, -- interface/icons/inv_wand_07
+	},
+	[229] = { -- Polearms
+		name = L["POLEARMS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135129, -- interface/icons/inv_spear_06
+	},
+	[473] = { -- Fist Weapons
+		name = L["FIST_WEAPONS"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 135592, -- interface/icons/inv_weapon_hand_01
+	},
+	[633] = { -- Lockpicking
+		name = L["LOCKPICKING"],
+		--spec = nil, -- does not have an equivalent atlas
+		--atlasIcon = nil, -- does not have an equivalent atlas
+		iconFileID = 136058, -- interface/icons/spell_nature_moonkey
+	},
 };
 
 -- review the margins later
@@ -451,25 +573,40 @@ local function CreateToastFrame()
 end
 
 local function SetProfessionBackground(profID)
-	if not ToastFrame then return end
-	local bgStyle = GetBgStyle()
-	local atlas
-	
-	local profData = ProfessionData[profID]
+	if not ToastFrame then return; end
+	local bgStyle = GetBgStyle();
+	local profData = ProfessionData[profID];
+
 	if profData then
 		if bgStyle == "mobileicon" then
-			atlas = profData.icon;
+			if profData.iconFileID then
+				ToastFrame.BgTex:SetAtlas(nil);
+				ToastFrame.BgTex:SetTexture(profData.iconFileID);
+				return
+			elseif profData.icon then
+				ToastFrame.BgTex:SetTexture(nil);
+				ToastFrame.BgTex:SetAtlas(profData.icon);
+				return
+			end
 		else
-			atlas = profData.spec;
+			if profData.spec then
+				ToastFrame.BgTex:SetTexture(nil);
+				ToastFrame.BgTex:SetAtlas(profData.spec);
+				return
+			elseif profData.iconFileID then
+				ToastFrame.BgTex:SetAtlas(nil);
+				ToastFrame.BgTex:SetTexture(profData.iconFileID);
+				return
+			elseif profData.icon then
+				ToastFrame.BgTex:SetTexture(nil);
+				ToastFrame.BgTex:SetAtlas(profData.icon);
+				return
+			end
 		end
 	end
 
-	if atlas then
-		ToastFrame.BgTex:SetAtlas(atlas);
-	else
-		ToastFrame.BgTex:SetAtlas(nil);
-		ToastFrame.BgTex:SetTexture(130660);
-	end
+	ToastFrame.BgTex:SetAtlas(nil);
+	ToastFrame.BgTex:SetTexture(nil);
 end
 
 function Artificer.ApplyProfessionToastSettings()
@@ -1008,11 +1145,7 @@ local function SetAchievementBackground(achID)
 	local iconFileID = select(10, GetAchievementInfo(achID));
 
 	ToastFrame.BgTex:SetAtlas(nil);
-	if iconFileID then
-		ToastFrame.BgTex:SetTexture(iconFileID);
-	else
-		ToastFrame.BgTex:SetTexture(130660);
-	end
+	ToastFrame.BgTex:SetTexture(iconFileID or nil);
 end
 
 local function CacheAchievementProgress()
