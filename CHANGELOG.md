@@ -1,5 +1,9 @@
 [Full Changelog & Previous Releases](https://github.com/keyboardturner/Artificer/releases)
 
+# 0.3.6f
+
+Fix up Codex of Chromie background in LFD
+
 # 0.3.6e
 
 Fix error issues with Transmog History

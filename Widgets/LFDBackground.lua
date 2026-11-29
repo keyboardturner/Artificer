@@ -56,6 +56,7 @@ local backgrounds = {
 	[2723] = "UI-EJ-TheWarWithin", -- TWW Heroic S1
 	[2807] = "UI-EJ-TheWarWithin", -- TWW Heroic S2
 	[2993] = "UI-EJ-TheWarWithin", -- TWW Heroic S3
+	[2714] = "talenttree-chromie-background", -- Codex of Chromie (though it is all scenarios, so that should be fixed later)
 
 };
 
