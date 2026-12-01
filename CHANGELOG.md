@@ -1,5 +1,9 @@
 [Full Changelog & Previous Releases](https://github.com/keyboardturner/Artificer/releases)
 
+# 0.3.7
+
+12.1.7 toc update
+
 # 0.3.6f
 
 Fix up Codex of Chromie background in LFD
