@@ -93,15 +93,18 @@ local function CaptureUIState()
 		if loc and opt and info then
 			local slotID = loc:GetSlot();
 			
-			if C_TransmogOutfitInfo.SlotHasSecondary(slotID) and state.secondaryStates[slotID] == nil then
-				state.secondaryStates[slotID] = C_TransmogOutfitInfo.GetSecondarySlotState(slotID);
+			if C_TransmogOutfitInfo.SlotHasSecondary(slotID) then
+				local secondaryKey = slotID .. "_" .. opt.type;
+				if state.secondaryStates[secondaryKey] == nil then
+					state.secondaryStates[secondaryKey] = C_TransmogOutfitInfo.GetSecondarySlotState(slotID, opt.type) and true or false;
+				end
 			end
 			
-			local key = slotID .. "_" .. loc:GetType() .. "_" .. opt.weaponOption;
+			local key = slotID .. "_" .. loc:GetType() .. "_" .. opt.type;
 			state.slots[key] = {
 				slot = slotID,
 				type = loc:GetType(),
-				weaponOption = opt.weaponOption,
+				weaponOption = opt.type,
 				transmogID = info.transmogID,
 				displayType = info.displayType
 			};
@@ -109,10 +112,10 @@ local function CaptureUIState()
 	end
 
 	for slotFrame in TransmogFrame.CharacterPreview.CharacterAppearanceSlotFramePool:EnumerateActive() do
-		AddSlotData(slotFrame:GetTransmogLocation(), slotFrame:GetCurrentWeaponOptionInfo(), slotFrame:GetSlotInfo());
+		AddSlotData(slotFrame:GetTransmogLocation(), slotFrame:GetCurrentOptionInfo(), slotFrame:GetSlotInfo());
 		local illusionFrame = slotFrame:GetIllusionSlotFrame();
 		if illusionFrame then
-			AddSlotData(illusionFrame:GetTransmogLocation(), illusionFrame:GetCurrentWeaponOptionInfo(), illusionFrame:GetSlotInfo());
+			AddSlotData(illusionFrame:GetTransmogLocation(), illusionFrame:GetCurrentOptionInfo(), illusionFrame:GetSlotInfo());
 		end
 	end
 	
@@ -158,9 +161,12 @@ local function ApplyState(state)
 	pendingCapture = false;
 	
 	if currentState then
-		for slotID, val in pairs(state.secondaryStates) do
-			if currentState.secondaryStates[slotID] ~= val then
-				C_TransmogOutfitInfo.SetSecondarySlotState(slotID, val);
+		for key, val in pairs(state.secondaryStates) do
+			if currentState.secondaryStates[key] ~= val then
+				local slotStr, optStr = tostring(key):match("^(%d+)_(%d+)$");
+				if slotStr then
+					C_TransmogOutfitInfo.SetSecondarySlotState(tonumber(slotStr), tonumber(optStr), val);
+				end
 			end
 		end
 	end
@@ -272,8 +278,8 @@ local function CreateSheatheButton(name, parent, slotID)
 			local slotFrame = TransmogFrame.CharacterPreview:GetSlotFrame(btn.slotID, Enum.TransmogType.Appearance)
 			if not slotFrame then return end
 
-			local weaponOptionInfo = slotFrame:GetCurrentWeaponOptionInfo()
-			local weaponOption = weaponOptionInfo and weaponOptionInfo.weaponOption or Enum.TransmogOutfitSlotOption.None
+			local weaponOptionInfo = slotFrame:GetCurrentOptionInfo()
+			local weaponOption = weaponOptionInfo and weaponOptionInfo.type or Enum.TransmogOutfitSlotOption.None
 			local outfitSlotInfo = C_TransmogOutfitInfo.GetViewedOutfitSlotInfo(btn.slotID, Enum.TransmogType.Appearance, weaponOption)
 
 			if not outfitSlotInfo or outfitSlotInfo.transmogID == Constants.Transmog.NoTransmogID then return end
@@ -334,8 +340,8 @@ local function UpdateSheatheButton(btn)
 		return;
 	end
 
-	local weaponOptionInfo = slotFrame:GetCurrentWeaponOptionInfo()
-	local weaponOption = weaponOptionInfo and weaponOptionInfo.weaponOption or Enum.TransmogOutfitSlotOption.None
+	local weaponOptionInfo = slotFrame:GetCurrentOptionInfo()
+	local weaponOption = weaponOptionInfo and weaponOptionInfo.type or Enum.TransmogOutfitSlotOption.None
 	local outfitSlotInfo = C_TransmogOutfitInfo.GetViewedOutfitSlotInfo(btn.slotID, Enum.TransmogType.Appearance, weaponOption)
 
 	if not outfitSlotInfo then
@@ -477,7 +483,7 @@ local function TryHookTransmog()
 			UpdateAllSheatheButtons();
 		end)
 
-		EventRegistry:RegisterFrameEventAndCallback("VIEWED_TRANSMOG_OUTFIT_SLOT_WEAPON_OPTION_CHANGED", function()
+		EventRegistry:RegisterFrameEventAndCallback("VIEWED_TRANSMOG_OUTFIT_SLOT_OPTION_CHANGED", function()
 			UpdateAllSheatheButtons();
 		end)
 

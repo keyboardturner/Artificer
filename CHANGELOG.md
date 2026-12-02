@@ -1,5 +1,9 @@
 [Full Changelog & Previous Releases](https://github.com/keyboardturner/Artificer/releases)
 
+# 0.3.7a
+
+Fix up transmog history and profession book issues
+
 # 0.3.7
 
 12.1.7 toc update

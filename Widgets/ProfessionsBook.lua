@@ -22,6 +22,20 @@ local function GetProfDB()
 	return CopyTable(Artificer.Defaults.ProfessionsBook);
 end
 
+local professionFrameKeys = {
+	"PrimaryProfession1", "PrimaryProfession2",
+	"SecondaryProfession1", "SecondaryProfession2", "SecondaryProfession3",
+};
+
+local function GetProfessionFrame(key)
+	local content = ProfessionsBookFrame and ProfessionsBookFrame.ProfessionsContentFrame;
+	return content and content[key];
+end
+
+local function GetFrameKey(frame)
+	return frame and (frame.artificerKey or frame:GetName());
+end
+
 local frameMaxSlots = {
 	["PrimaryProfession1"] = 3,
 	["PrimaryProfession2"] = 3,
@@ -300,7 +314,7 @@ local professionJournalSpells = {
 		spells = {131474, 201891},
 	},
 	[185] = { -- Cooking
-		journal = 2550,
+		journal = 104381, -- was 2550 but no longer works for some reason, if this comes up again, drag the spell to the action button and see what it actually turns into, this might be a journalIDs situation
 		icon = 4620671,
 		secondaryicon = "Mobile-Cooking",
 		oldicon = 133971,
@@ -358,7 +372,7 @@ end
 
 local function UpgradeProfessionFrame(frame)
 	if not frame or frame.isUpgraded then return; end
-	local isSecondary = string.find(frame:GetName(), "Secondary");
+	local isSecondary = string.find(GetFrameKey(frame) or "", "Secondary");
 	
 	if isSecondary then
 		frame:SetHeight(70);
@@ -375,7 +389,7 @@ local function UpgradeProfessionFrame(frame)
 		frame.icon:SetAlpha(0);
 	end
 	
-	local originalBorder = _G[frame:GetName().."IconBorder"];
+	local originalBorder = frame.IconBorder;
 	if originalBorder then
 		originalBorder:SetAlpha(0);
 	end
@@ -418,37 +432,37 @@ local function UpgradeProfessionFrame(frame)
 	frame.customIcon:AddMaskTexture(circleMask);
 	frame.customIconOverlay:AddMaskTexture(circleMask);
 
-	if frame.professionName then
-		frame.professionName:SetTextColor(0.25098*1.7, 0.129411*1.7, 0.0, 0.8);
+	if frame.ProfessionName then
+		frame.ProfessionName:SetTextColor(0.25098*1.7, 0.129411*1.7, 0.0, 0.8);
 		
 		if not frame.professionBackplate then
 			frame.professionBackplate = frame:CreateTexture(nil, "BACKGROUND");
 			frame.professionBackplate:SetAtlas("spellbook-list-backplate");
 			frame.professionBackplate:SetSize(240, 50);
-			frame.professionBackplate:SetPoint("LEFT", frame.professionName, "LEFT", -60, 0);
+			frame.professionBackplate:SetPoint("LEFT", frame.ProfessionName, "LEFT", -60, 0);
 			
 			frame.professionBackplate:SetVertexColor(0.3, 0.15, 0.05, 0.3);
 		end
 	end
-	if frame.rank then
-		frame.rank:SetTextColor(0.25098*1.7, 0.129411*1.7, 0.0, 0.8);
+	if frame.Rank then
+		frame.Rank:SetTextColor(0.25098*1.7, 0.129411*1.7, 0.0, 0.8);
 	end
 	if frame.missingHeader then
 		frame.missingHeader:SetTextColor(0.25098*1.7, 0.129411*1.7, 0.0, 0.8);
 	end
 
 	if isSecondary then
-		if frame.statusBar then
-			frame.statusBar:ClearAllPoints();
-			frame.statusBar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 94, 0);
+		if frame.StatusBar then
+			frame.StatusBar:ClearAllPoints();
+			frame.StatusBar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 94, 0);
 		end
-		if frame.professionName then
-			frame.professionName:ClearAllPoints();
-			frame.professionName:SetPoint("TOPLEFT", frame, "TOPLEFT", 80, 0);
+		if frame.ProfessionName then
+			frame.ProfessionName:ClearAllPoints();
+			frame.ProfessionName:SetPoint("TOPLEFT", frame, "TOPLEFT", 80, 0);
 		end
-		if frame.rank then
-			frame.rank:ClearAllPoints();
-			frame.rank:SetPoint("BOTTOMLEFT", frame.statusBar, "TOPLEFT", -15, 3);
+		if frame.Rank then
+			frame.Rank:ClearAllPoints();
+			frame.Rank:SetPoint("BOTTOMLEFT", frame.StatusBar, "TOPLEFT", -15, 3);
 		end
 		if frame.missingHeader then
 			frame.missingHeader:ClearAllPoints();
@@ -459,17 +473,17 @@ local function UpgradeProfessionFrame(frame)
 			frame.missingText:SetPoint("TOPLEFT", frame.missingHeader, "BOTTOMLEFT", 0, -1);
 		end
 	else
-		if frame.professionName then
-			frame.professionName:ClearAllPoints();
-			frame.professionName:SetPoint("TOPLEFT", frame, "TOPLEFT", 80, -5);
+		if frame.ProfessionName then
+			frame.ProfessionName:ClearAllPoints();
+			frame.ProfessionName:SetPoint("TOPLEFT", frame, "TOPLEFT", 80, -5);
 		end
-		if frame.rank then
-			frame.rank:ClearAllPoints();
-			frame.rank:SetPoint("BOTTOMLEFT", frame.professionName, "BOTTOMLEFT", 0, -43);
+		if frame.Rank then
+			frame.Rank:ClearAllPoints();
+			frame.Rank:SetPoint("BOTTOMLEFT", frame.ProfessionName, "BOTTOMLEFT", 0, -43);
 		end
-		if frame.statusBar then
-			frame.statusBar:ClearAllPoints();
-			frame.statusBar:SetPoint("TOPLEFT", frame.rank, "BOTTOMLEFT", 14, -5);
+		if frame.StatusBar then
+			frame.StatusBar:ClearAllPoints();
+			frame.StatusBar:SetPoint("TOPLEFT", frame.Rank, "BOTTOMLEFT", 14, -5);
 		end
 		if frame.missingHeader then
 			frame.missingHeader:ClearAllPoints();
@@ -628,20 +642,34 @@ local slotSetsByOffset = {
 	[1] = {23, 24, 25},
 };
 
-local function GetActualEquipSlotOffset(skillLine)
+local function GetActualEquipSlots(skillLine)
 	local enumProf = skillLine and skillLineToEnumProfession[skillLine];
 	if not enumProf or not (C_TradeSkillUI and C_TradeSkillUI.GetProfessionSlots) then
 		return nil;
 	end
+
 	local slots = C_TradeSkillUI.GetProfessionSlots(enumProf);
-	return slots and slots[1];
+	if not slots or not slots[1] then return nil; end
+
+	if slots[1] < 20 then
+		return slotSetsByOffset[slots[1]];
+	end
+
+	local result = {};
+	for _, slotID in ipairs(slots) do
+		if slotIDToName[slotID] then
+			table.insert(result, slotID);
+		end
+	end
+	table.sort(result);
+	return #result > 0 and result or nil;
 end
 
 local function InitializeGearSlots(frame)
 	if frame.gearSlots then return; end
 	frame.gearSlots = {};
 
-	local frameName = frame:GetName();
+	local frameName = GetFrameKey(frame);
 	local maxSlots = frameMaxSlots[frameName];
 	
 	if not maxSlots then return; end
@@ -714,7 +742,7 @@ local function InitializeGearSlots(frame)
 end
 
 local function UpdateArtificerProfessionFrame(frame, index)
-	if not frame or not index then return end
+	if not frame then return end
 	if not InCombatLockdown() then
 		if frame.SpellButton1 then frame.SpellButton1:Hide(); end
 		if frame.SpellButton2 then frame.SpellButton2:Hide(); end
@@ -722,7 +750,7 @@ local function UpdateArtificerProfessionFrame(frame, index)
 		if frame.SpellButtonBottom then frame.SpellButtonBottom:Hide(); end
 	end
 
-	if frameMaxSlots[frame:GetName()] then
+	if frameMaxSlots[GetFrameKey(frame)] then
 		if GetProfDB().showGearSlots then
 			InitializeGearSlots(frame);
 
@@ -741,11 +769,9 @@ local function UpdateArtificerProfessionFrame(frame, index)
 				["SecondaryProfession2"] = {28},
 			};
 			local activeSlots;
-			local frameName = frame:GetName();
+			local frameName = GetFrameKey(frame);
 			if (frameName == "PrimaryProfession1" or frameName == "PrimaryProfession2") and hasProfession then
-				local offset = GetActualEquipSlotOffset(skillLine);
-				activeSlots = (offset ~= nil and slotSetsByOffset[offset])
-					or frameToSlots[frameName];
+				activeSlots = GetActualEquipSlots(skillLine) or frameToSlots[frameName];
 			else
 				activeSlots = frameToSlots[frameName] or {};
 			end
@@ -758,7 +784,9 @@ local function UpdateArtificerProfessionFrame(frame, index)
 				if mappedSlotName and hasProfession and not InCombatLockdown() then
 					btn.slotName = mappedSlotName;
 					btn:SetID(slotID);
-					PaperDollItemSlotButton_OnLoad(btn);
+					local _, textureName, checkRelic = C_PaperDollInfo.GetInventorySlotInfo(mappedSlotName);
+					btn.backgroundTextureName = textureName;
+					btn.checkRelic = checkRelic;
 					btn:Show();
 					PaperDollItemSlotButton_Update(btn);
 				else
@@ -787,7 +815,7 @@ local function UpdateArtificerProfessionFrame(frame, index)
 	if frame.isUpgraded then
 		local skillData = nil;
 
-		local primaryIndex = primaryFrameToProfessionIndex[frame:GetName()];
+		local primaryIndex = primaryFrameToProfessionIndex[GetFrameKey(frame)];
 		if primaryIndex then
 			UpdateUnspentPointsBadge(frame, primaryIndex, index ~= nil);
 		end
@@ -891,20 +919,20 @@ local function UpdateArtificerProfessionFrame(frame, index)
 			frame.professionBackplate:SetVertexColor(c.r, c.g, c.b, c.a);
 			frame.professionBackplate:SetDesaturated(c.desat);
 		end
-		if frame.professionName then
+		if frame.ProfessionName then
 			local c = db.Colors.Name;
-			frame.professionName:SetTextColor(c.r, c.g, c.b, c.a);
+			frame.ProfessionName:SetTextColor(c.r, c.g, c.b, c.a);
 		end
-		if frame.rank then
+		if frame.Rank then
 			local c = db.Colors.Rank;
-			frame.rank:SetTextColor(c.r, c.g, c.b, c.a);
+			frame.Rank:SetTextColor(c.r, c.g, c.b, c.a);
 		end
-		if frame.statusBar then
+		if frame.StatusBar then
 			local c = db.Colors.Bar;
-			frame.statusBar:SetStatusBarColor(c.r, c.g, c.b, c.a);
-			if frame.statusBar.rankText then
+			frame.StatusBar:SetStatusBarColor(c.r, c.g, c.b, c.a);
+			if frame.StatusBar.rankText then
 				local tc = db.Colors.BarText;
-				frame.statusBar.rankText:SetTextColor(tc.r, tc.g, tc.b, tc.a);
+				frame.StatusBar.rankText:SetTextColor(tc.r, tc.g, tc.b, tc.a);
 			end
 		end
 
@@ -935,7 +963,7 @@ local function UpdateArtificerProfessionFrame(frame, index)
 			end
 		end
 
-		local activeSpells = skillData and GetLearnedSpells(skillData.spells) or {};
+		local activeSpells = (index and skillData) and GetLearnedSpells(skillData.spells) or {};
 
 		if #activeSpells > 0 then
 			if InCombatLockdown() then
@@ -1037,6 +1065,7 @@ local function UpdateArtificerProfessionFrame(frame, index)
 		else
 			if not InCombatLockdown() then
 				RegisterStateDriver(frame.spellFlyoutTrigger, "visibility", "hide");
+				frame.spellFlyoutTrigger:Hide();
 				frame.spellFlyoutContainer:Hide();
 			end
 		end
@@ -1044,7 +1073,9 @@ local function UpdateArtificerProfessionFrame(frame, index)
 end
 
 local function ApplyProfessionHook()
-	hooksecurefunc("FormatProfession", UpdateArtificerProfessionFrame)
+	hooksecurefunc(ProfessionsBookFrame, "FormatProfession", function(_, frame, index)
+		UpdateArtificerProfessionFrame(frame, index);
+	end);
 end
 
 EventUtil.ContinueOnAddOnLoaded("Blizzard_ProfessionsBook", function()
@@ -1067,17 +1098,30 @@ EventUtil.ContinueOnAddOnLoaded("Blizzard_ProfessionsBook", function()
 	ribbon:SetTexCoord(1, 0, 0, 1);
 	ProfessionsBookFrame.ArtificerRibbon = ribbon;
 
-	SecondaryProfession1:SetPoint("TOPLEFT", PrimaryProfession2, "BOTTOMLEFT", 0, -20);
-	SecondaryProfession2:SetPoint("TOPLEFT", SecondaryProfession1, "BOTTOMLEFT", 0, -5);
-	SecondaryProfession3:SetPoint("TOPLEFT", SecondaryProfession2, "BOTTOMLEFT", 0, -5);
+	for _, key in ipairs(professionFrameKeys) do
+		local frame = GetProfessionFrame(key);
+		if frame then
+			frame.artificerKey = key;
+		end
+	end
 
-	local framesToUpgrade = {
-		"PrimaryProfession1", "PrimaryProfession2",
-		"SecondaryProfession1", "SecondaryProfession2", "SecondaryProfession3"
-	};
-	
-	for _, name in ipairs(framesToUpgrade) do
-		local frame = _G[name];
+	local primary2 = GetProfessionFrame("PrimaryProfession2");
+	local secondary1 = GetProfessionFrame("SecondaryProfession1");
+	local secondary2 = GetProfessionFrame("SecondaryProfession2");
+	local secondary3 = GetProfessionFrame("SecondaryProfession3");
+
+	if primary2 and secondary1 then
+		secondary1:SetPoint("TOPLEFT", primary2, "BOTTOMLEFT", 0, -20);
+	end
+	if secondary1 and secondary2 then
+		secondary2:SetPoint("TOPLEFT", secondary1, "BOTTOMLEFT", 0, -5);
+	end
+	if secondary2 and secondary3 then
+		secondary3:SetPoint("TOPLEFT", secondary2, "BOTTOMLEFT", 0, -5);
+	end
+
+	for _, key in ipairs(professionFrameKeys) do
+		local frame = GetProfessionFrame(key);
 		if frame then
 			UpgradeProfessionFrame(frame);
 		end
@@ -1311,8 +1355,7 @@ local function LoadEnchantPatterns()
 		
 		for _, num in ipairs({1, 8}) do
 			local markerString = "\001";
-			local success, formatted = pcall(string.format, globalStr, markerString, num);
-			if not success then return; end
+			local formatted = string.format(globalStr, markerString, num);
 			
 			local strPos = string.find(formatted, markerString);
 			local numPos = string.find(formatted, tostring(num));
@@ -1536,19 +1579,19 @@ combatStateListener:RegisterEvent("PLAYER_REGEN_ENABLED");
 combatStateListener:SetScript("OnEvent", function(self, event)
 	if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() then
 		for i = 1, 2 do
-			local primary = _G["PrimaryProfession"..i];
-			local secondary = _G["SecondaryProfession"..i];
+			local primary = GetProfessionFrame("PrimaryProfession"..i);
+			local secondary = GetProfessionFrame("SecondaryProfession"..i);
 			if primary and primary.spellFlyoutContainer then primary.spellFlyoutContainer:Hide(); end
 			if secondary and secondary.spellFlyoutContainer then secondary.spellFlyoutContainer:Hide(); end
 		end
 		
 		if event == "PLAYER_REGEN_ENABLED" then
 			local prof1, prof2, arch, fish, cook = GetProfessions();
-			UpdateArtificerProfessionFrame(PrimaryProfession1, prof1);
-			UpdateArtificerProfessionFrame(PrimaryProfession2, prof2);
-			UpdateArtificerProfessionFrame(SecondaryProfession1, cook);
-			UpdateArtificerProfessionFrame(SecondaryProfession2, fish);
-			UpdateArtificerProfessionFrame(SecondaryProfession3, arch);
+			UpdateArtificerProfessionFrame(GetProfessionFrame("PrimaryProfession1"), prof1);
+			UpdateArtificerProfessionFrame(GetProfessionFrame("PrimaryProfession2"), prof2);
+			UpdateArtificerProfessionFrame(GetProfessionFrame("SecondaryProfession1"), cook);
+			UpdateArtificerProfessionFrame(GetProfessionFrame("SecondaryProfession2"), fish);
+			UpdateArtificerProfessionFrame(GetProfessionFrame("SecondaryProfession3"), arch);
 		end
 	end
 end)
@@ -1558,7 +1601,7 @@ unspentPointsListener:RegisterEvent("TRAIT_TREE_CURRENCY_INFO_UPDATED");
 unspentPointsListener:RegisterEvent("TRAIT_CONFIG_UPDATED");
 unspentPointsListener:SetScript("OnEvent", function(self, event, ...)
 	if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and IsModuleEnabled() and not InCombatLockdown() then
-		ProfessionsBookFrame_Update();
+		ProfessionsBookFrame:Update();
 	end
 end)
 
@@ -1570,29 +1613,23 @@ function Artificer.UpdateProfessionStatusBarColors()
 
 	local r, g, b, a, desat = barColor.r, barColor.g, barColor.b, barColor.a, barColor.desat
 
-	local function ColorBar(barName)
-		local bar = _G[barName]
-		if bar then
-			bar:SetStatusBarColor(r, g, b, a)
-			local bg = bar:GetStatusBarTexture()
-			if bg then bg:SetDesaturated(desat) end
-			
-			local left = _G[barName .. "Left"]
-			if left then
-				left:SetVertexColor(r, g, b, a)
-				left:SetDesaturated(desat)
-			end
-			
-			local right = _G[barName .. "Right"]
-			if right then
-				right:SetVertexColor(r, g, b, a)
-				right:SetDesaturated(desat)
-			end
+	local function ColorBar(frame)
+		local bar = frame and frame.StatusBar;
+		if not bar then return end
+
+		bar:SetStatusBarColor(r, g, b, a)
+		local tex = bar:GetStatusBarTexture()
+		if tex then tex:SetDesaturated(desat) end
+
+		for _, cap in ipairs({ bar.capLeft, bar.capRight }) do
+			cap:SetVertexColor(r, g, b, a)
+			cap:SetDesaturated(desat)
 		end
 	end
 
-	for i = 1, 2 do ColorBar("PrimaryProfession" .. i .. "StatusBar") end
-	for i = 1, 4 do ColorBar("SecondaryProfession" .. i .. "StatusBar") end
+	for _, key in ipairs(professionFrameKeys) do
+		ColorBar(GetProfessionFrame(key))
+	end
 end
 
 function Artificer.UpdateProfessionGlobalColors()
@@ -1649,7 +1686,7 @@ function Artificer:OpenProfessionsBookAdvancedSettings()
 			if not Artificer_DB.ProfessionsBook then Artificer_DB.ProfessionsBook = {}; end
 			Artificer_DB.ProfessionsBook.showGearSlots = self:GetChecked();
 			if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and not InCombatLockdown() then
-				ProfessionsBookFrame_Update();
+				ProfessionsBookFrame:Update();
 			end
 		end)
 
@@ -1719,7 +1756,7 @@ function Artificer:OpenProfessionsBookAdvancedSettings()
 						Artificer_DB.ProfessionsBook.iconStyle = opt.value;
 						UpdateDropButtonText();
 						if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and not InCombatLockdown() then
-							ProfessionsBookFrame_Update();
+							ProfessionsBookFrame:Update();
 						end
 					end
 				)
@@ -1738,7 +1775,7 @@ function Artificer:OpenProfessionsBookAdvancedSettings()
 			if not Artificer_DB.ProfessionsBook then Artificer_DB.ProfessionsBook = {}; end
 			Artificer_DB.ProfessionsBook.hideCustomIcons = self:GetChecked();
 			if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and not InCombatLockdown() then
-				ProfessionsBookFrame_Update();
+				ProfessionsBookFrame:Update();
 			end
 		end)
 
@@ -1752,7 +1789,7 @@ function Artificer:OpenProfessionsBookAdvancedSettings()
 			if not Artificer_DB.ProfessionsBook then Artificer_DB.ProfessionsBook = {}; end
 			Artificer_DB.ProfessionsBook.hideDefaultIcons = self:GetChecked();
 			if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and not InCombatLockdown() then
-				ProfessionsBookFrame_Update();
+				ProfessionsBookFrame:Update();
 			end
 		end)
 
@@ -1810,7 +1847,7 @@ function Artificer:OpenProfessionsBookAdvancedSettings()
 				
 				Artificer_DB.ProfessionsBook.Colors[s.key] = t;
 				if ProfessionsBookFrame and ProfessionsBookFrame:IsShown() and not InCombatLockdown() then
-					ProfessionsBookFrame_Update();
+					ProfessionsBookFrame:Update();
 					Artificer.UpdateProfessionStatusBarColors();
 					Artificer.UpdateProfessionGlobalColors();
 				end
