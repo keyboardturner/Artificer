@@ -1,5 +1,9 @@
 [Full Changelog & Previous Releases](https://github.com/keyboardturner/Artificer/releases)
 
+# 0.3.7b
+
+Added CVars for groundEffectDensity, groundEffectDist, groundEffectFade, as well as the raid equivalents
+
 # 0.3.7a
 
 Fix up transmog history and profession book issues
