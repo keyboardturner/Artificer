@@ -446,6 +446,18 @@ if LOCALE == "enUS" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Conditions")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Adds conditions to when the %s option is applied.\n\nRequires a %s option",L["CVar_findYourselfAnywhere"],L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -904,6 +916,18 @@ if LOCALE == "esMX" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Condiciones")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Agrega condiciones para cuándo se aplica la opción %s.\n\nRequiere que la opción %s esté activada.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -1361,6 +1385,18 @@ if LOCALE == "esES" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Condiciones")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Añade condiciones para cuándo se aplica la opción %s.\n\nRequiere que la opción %s esté activada.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -1816,6 +1852,18 @@ if LOCALE == "deDE" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Bedingungen")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Fügt Bedingungen hinzu, wann die Option %s angewendet wird.\n\nErfordert, dass die Option %s aktiviert ist.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -2272,6 +2320,18 @@ if LOCALE == "frFR" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Conditions")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Ajoute des conditions pour déterminer quand l'option %s est appliquée.\n\nNécessite que l'option %s soit activée.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -2728,6 +2788,18 @@ if LOCALE == "itIT" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Condizioni")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Aggiunge condizioni per stabilire quando applicare l'opzione %s.\n\nRichiede che l'opzione %s sia abilitata.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -3184,6 +3256,18 @@ if LOCALE == "ptBR" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Condições")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Adiciona condições para quando a opção %s será aplicada.\n\nRequer que a opção %s esteja ativada.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -3642,6 +3726,18 @@ if LOCALE == "ruRU" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "Условия")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("Добавляет условия, при которых применяется параметр %s.\n\nТребуется включённый параметр %s.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -4098,6 +4194,18 @@ if LOCALE == "koKR" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "조건")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("%s 옵션이 적용되는 조건을 추가합니다.\n\n%s 옵션이 활성화되어 있어야 합니다.", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -4554,6 +4662,18 @@ if LOCALE == "zhCN" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "条件")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("为 %s 选项添加生效条件。\n\n需要启用 %s 选项。", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
@@ -5010,6 +5130,18 @@ if LOCALE == "zhTW" then
 	L["CVar_findYourselfAnywhereTT"] = OPTION_TOOLTIP_SELF_HIGHLIGHT
 	L["CVar_findYourselfAnywhereCond"] = string.join(" - ", SELF_HIGHLIGHT_OPTION, "條件")
 	L["CVar_findYourselfAnywhereCondTT"] = string.format("為 %s 選項新增生效條件。\n\n需要啟用 %s 選項。", L["CVar_findYourselfAnywhere"], L["CVar_findYourselfAnywhere"])
+	L["CVar_groundEffectDensity"] = GROUND_DENSITY -- Ground Clutter Density
+	L["CVar_groundEffectDensityTT"] = OPTION_TOOLTIP_GROUND_DENSITY -- Controls the number of ground clutter items, like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectDist"] = GROUND_RADIUS -- Ground Clutter Radius
+	L["CVar_groundEffectDistTT"] = OPTION_TOOLTIP_GROUND_RADIUS -- Controls the draw distance of ground clutter items like grass and foliage. Decrease to improve performance.
+	L["CVar_groundEffectFade"] = GROUND_CLUTTER -- Ground Clutter
+	L["CVar_groundEffectFadeTT"] = OPTION_TOOLTIP_GROUND_CLUTTER -- Controls the density and the distance at which ground clutter items, like grass and foliage, are placed. Decrease to improve performance.
+	L["CVar_RAIDgroundEffectDensity"] = RAIDOPTIONS_MENU .. " - " .. GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDensityTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_DENSITY
+	L["CVar_RAIDgroundEffectDist"] = RAIDOPTIONS_MENU .. " - " .. GROUND_RADIUS
+	L["CVar_RAIDgroundEffectDistTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_RADIUS
+	L["CVar_RAIDgroundEffectFade"] = RAIDOPTIONS_MENU .. " - " .. GROUND_CLUTTER
+	L["CVar_RAIDgroundEffectFadeTT"] = RAIDOPTIONS_MENU .. " - " .. OPTION_TOOLTIP_GROUND_CLUTTER
 
 	-- Global Strings
 	L["UIScale"] = UI_SCALE
